@@ -57,7 +57,9 @@ export default defineNuxtConfig({
         scss: {
           additionalData: `
           
-          @use "@assets/scss/tokens/_colors.scss" as *;
+          @use "@assets/scss/abstracts/variables" as *;
+          @use "@assets/scss/tokens/index" as *;
+          
           `
         }
       }
