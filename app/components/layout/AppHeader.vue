@@ -4,7 +4,9 @@
 
 <template>
     <header class="app-header">
-        <NuxtLink to="/">sjd</NuxtLink>
+        <div class="container">
+            <NuxtLink to="/">sjd</NuxtLink>
+        </div>
     </header>
 </template>
 

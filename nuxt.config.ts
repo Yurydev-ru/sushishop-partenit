@@ -12,9 +12,9 @@ export default defineNuxtConfig({
   app: {
     head: {
       title: 'Наши Суши',
-      titleTemplate: '%s | Кафе Место',
+      titleTemplate: '%s | Наши Суши',
       meta: [
-        { name: 'description', content: 'Доставка роллов' },
+        { name: 'description', content: 'Доставка еды' },
       ],
       
     },
@@ -56,10 +56,8 @@ export default defineNuxtConfig({
       preprocessorOptions: {
         scss: {
           additionalData: `
-          
-          @use "@assets/scss/abstracts/variables" as *;
+          @use "@assets/scss/abstracts/index" as *;
           @use "@assets/scss/tokens/index" as *;
-          
           `
         }
       }
