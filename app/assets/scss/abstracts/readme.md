@@ -326,3 +326,87 @@ desktop → 4
 
 ---
 
+
+## 📚 Руководство по импортам и подключениям SCSS.
+
+### Общая структура
+
+- abstracts/ — переменные, миксины, функции, которые не генерируют CSS напрямую.
+- base/ — глобальные стили, ресеты, типографика.
+- components/ — стили для отдельных компонентов.
+- tokens/ — базовые переменные дизайна (цвета, отступы, радиусы).
+- main.scss — главный файл, который импортирует всё остальное.
+
+---
+
+### 2. Импорты внутри SCSS с @use и @forward
+
+#### 2.1 Организация и переэкспорт с @forward
+
+В папках abstracts и tokens создайте файл index.scss, который будет переэкспортировать все нужные файлы:
+
+```scss
+// abstracts/index.scss
+@forward "./breakpoints";
+@forward "./mixins";
+
+// tokens/index.scss
+@forward "./colors";
+@forward "./container";
+@forward "./radius";
+@forward "./spacing";
+```
+
+> Это позволит импортировать все переменные и миксины из одной точки.
+
+##### Импорт с @use
+
+> В каждом SCSS-файле компонентов импортируйте необходимые модули с помощью @use и задавайте псевдонимы для удобства:
+
+```scss
+@use "../abstracts" as abs;
+@use "../tokens" as tokens;
+
+.button {
+  color: tokens.$primary-color;
+  @include abs.some-mixin();
+}
+```
+
+#### Импорт базовых стилей в main.scss
+
+>В main.scss импортируйте базовые стили и переэкспортируйте их, если нужно:
+```scss
+@use "base/resets";
+@use "base/global";
+
+// Импорт компонентов
+@use "components/button";
+@use "components/card";
+
+```
+### Подключение SCSS в Nuxt с поддержкой @use
+
+> В nuxt.config.ts добавьте поддержку SCSS и настройте автоматический импорт переменных и миксинов через additionalData:
+```ts
+export default defineNuxtConfig({
+  css: ['~/assets/scss/main.scss'],
+  build: {
+    loaders: {
+      scss: {
+        additionalData: `@use "~/assets/scss/abstracts/index.scss" as *; @use "~/assets/scss/tokens/index.scss" as *;`,
+      },
+    },
+  },
+})
+```
+
+> Использование as * позволяет автоматически подключать все переменные и миксины без префиксов.
+
+### 4. Рекомендации
+- Используйте @use вместо @import для лучшей модульности и изоляции.
+- Переэкспортируйте файлы с помощью @forward для удобства импорта.
+- Избегайте дублирования импортов, чтобы не увеличивать размер CSS.
+- Организуйте стили так, чтобы они были модульными и переиспользуемыми.
+
+---

@@ -1,12 +1,27 @@
 @use "breakpoints" as *;
 
 
-@mixin respond($breakpoint) {
-    $size: map-get($breakpoints, $breakpoint);
 
-    @if $size{
-        @media (min-width: $size) {
-            @content;
-        }
-    }
+@mixin media($var) {
+  @if $breakpoint == 's' {
+    @media (max-width: var(--container-s)) { @content; }
+  }
+  @else if $breakpoint == 'sm' {
+    @media (max-width: var(--container-sm)) { @content; }
+  }
+  @else if $breakpoint == 'm' {
+    @media (max-width: var(--container-m)) { @content; }
+  }
+  @else if $breakpoint == 'l' {
+    @media (max-width: var(--container-l)) { @content; }
+  }
+  @else if $breakpoint == 'xl' {
+    @media (max-width: var(--container-xl)) { @content; }
+  }
+  @else if $breakpoint == '2xl' {
+    @media (max-width: var(--container-2xl)) { @content; }
+  }
+  @else if $breakpoint == '3xl' {
+    @media (max-width: var(--container-3xl)) { @content; }
+  }
 }

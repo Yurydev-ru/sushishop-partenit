@@ -1,39 +1,18 @@
-@use "../abstracts/index" as *;
+@use "../abstracts" as *;
 
 
 
 body {
-    background-color: var(--color-primary);
     color: var(--color-text);
 }
 
-.app {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
 
-.app-main {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    height: 100dvh;
-    overflow: auto;
-}
 
 .container {
     width: 100%;
-    max-width: var(--container-xs);
-    padding: var(--container-padding);
+    padding-inline: var(--container-padding-mobile);
+    
+    @include media(s);
 
-    @include respond(s){
-        max-width: var(--container-s);
-    }
-    @include respond(sm){
-        max-width: var(--container-sm);
-    }
-    @include respond(m){
-        max-width: var(--container-m);
-    }
 }
 

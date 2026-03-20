@@ -1,20 +1,20 @@
 :root {
   // Основные цвета
-  --bg-primary: #0a0b0a;
-  --bg-muted: rgba(24, 24, 24, 0.85);
-  --bg-muted-hover: #1e1e1e;
+  --bg-primary: rgb(19, 18, 18);
+  --bg-surface: rgb(25, 27, 27);
+  --bg-muted-hover: rgb(36, 34, 34);
 
   --color-primary: #efe7d2;
   --color-primary-hover: #cfbe91;
 
-  --color-text-primary: #efe7d2;
-  --color-text-muted: rgba(245, 242, 234, 0.75);
+  --color-text-primary: rgb(242, 234, 227);
+  --color-text-muted: rgb(208,201,195);
 
   --color-border-primary: #333330;
   --color-border-hover: #4e4c47;
 
   // Акцентные цвета
-  --color-accent: #ff3366;
-  --color-success: #22c55e;
+  --color-accent: #FF073A;
+  --color-success: rgb(236, 8, 8);
   --color-error: #ef4444;
 }
